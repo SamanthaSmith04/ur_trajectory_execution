@@ -1,0 +1,6 @@
+<?xml version="1.0" ?>
+<robot name="ur10e_macro" xmlns:xacro="http://ros.org/wiki/xacro" >
+  <xacro:include filename="$(find ur10e_support)/urdf/ur_workcell.xacro" />
+  <xacro:ur10e_macro />
+
+</robot>

@@ -1,0 +1,10 @@
+<?xml version="1.0"?>
+<library path="motion_exec_gui_panel">
+    <class name="motion_exec_widget/MotionExecPanel"
+           type="motion_exec_widget::MotionExecPanel" 
+           base_class_type="rviz_common::Panel">
+        <description>
+            GUI for use in RViz to visualize and run robot processes for MotionExec 
+        </description>
+    </class>
+</library>

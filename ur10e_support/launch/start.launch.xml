@@ -1,0 +1,40 @@
+<?xml version="1.0"?>
+<launch>
+  <arg name="verbose" default="True"/>
+  <arg name="robot_description_file" default="$(find-pkg-share ur10e_support)/urdf/workcell.xacro"/>
+  <arg name="ur_type" default="ur10e"/>
+
+
+  <!-- UR URDF arguments -->
+  <arg name="controllers_file" default="$(find-pkg-share ur10e_support)/config/controllers.yaml"/>
+
+  <arg name="robot_ip" default="192.168.1.101"/> <!-- NOTE: These will need to be updated for the specific robot setup! -->
+  <arg name="reverse_ip" default="192.168.1.1"/>
+
+ 
+  <arg name="script_filename" default="$(find-pkg-share ur_client_library)/resources/external_control.urscript"/>
+  <arg name="output_recipe_filename" default="$(find-pkg-share ur_robot_driver)/resources/rtde_output_recipe.txt"/>
+  <arg name="input_recipe_filename" default="$(find-pkg-share ur_robot_driver)/resources/rtde_input_recipe.txt"/> 
+
+  <arg name="robot_description" default="$(command 'xacro $(var robot_description_file) robot_ip:=$(var robot_ip)')"/>
+
+  <!-- URDF, Rviz -->
+  <include file="$(find-pkg-share ur10e_support)/launch/test.launch.xml">
+    <arg name="robot_description" value="$(var robot_description)"/>
+    <arg name="rviz" value="False"/>
+  </include>
+
+  <node pkg="rviz2" exec="rviz2" args="-d $(find-pkg-share ur10e_support)/config/rviz_config.rviz" output="screen">
+    <param name="robot_description" value="$(var robot_description)"/>
+
+  </node>
+
+  <!-- ROS2 control -->
+  <include file="$(find-pkg-share ur10e_support)/launch/ros2_control.launch.py">
+    <arg name="robot_description" value="$(var robot_description)"/>
+    <arg name="controllers_file" value="$(var controllers_file)"/>
+  </include>
+  
+</launch>
+
+

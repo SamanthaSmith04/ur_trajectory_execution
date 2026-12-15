@@ -1,0 +1,32 @@
+repositories:
+    ur_description:
+        type: git
+        url: https://github.com/UniversalRobots/Universal_Robots_ROS2_Description.git
+        version: jazzy
+    bt_common_nodes:
+        type: git
+        url: https://github.com/SamanthaSmith04/behavior-tree-examples
+        version: main
+    BehaviorTree.CPP:
+        type: git
+        url: https://github.com/BehaviorTree/BehaviorTree.CPP
+        version: 4.6.2
+    BehaviorTree.ROS2:
+        type: git
+        url: https://github.com/BehaviorTree/BehaviorTree.ROS2
+    trajectory_preview:
+        type: git
+        url: https://github.com/swri-robotics/trajectory_preview.git
+        version: 2.0.0
+    ur_ros2_driver:
+        type: git
+        url: https://github.com/UniversalRobots/Universal_Robots_ROS2_Driver.git
+        version: jazzy
+    ur_msgs:
+        type: git
+        url: https://github.com/ros-industrial/ur_msgs.git
+        version: jazzy-devel
+    Universal_Robots_Client_Library:
+        type: git
+        url: https://github.com/UniversalRobots/Universal_Robots_Client_Library.git
+        version: master
