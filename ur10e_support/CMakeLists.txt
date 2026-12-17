@@ -24,5 +24,5 @@ install(
   DESTINATION share/${PROJECT_NAME}/)
 
 
-ament_export_dependencies(behaviortree_ros2 snp_msgs geometry_msgs Eigen3)
+ament_export_dependencies(behaviortree_ros2 geometry_msgs Eigen3)
 ament_package()
