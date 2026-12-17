@@ -47,7 +47,7 @@ MotionExecGUI::MotionExecGUI(rclcpp::Node::SharedPtr ros_node, QWidget *parent)
   factory.registerNodeType<bt_common_nodes::PubTrajectoryPreview>("PubTrajectoryPreview", pub_traj_params);
   auto current_joint_state_params = BT::RosNodeParams(ros_node_, "joint_states");
   factory.registerNodeType<bt_common_nodes::ReplaceStartState>("ReplaceStartState", current_joint_state_params);
-  auto follow_joint_traj_params = BT::RosNodeParams(ros_node_, "follow_joint_trajectory");
+  auto follow_joint_traj_params = BT::RosNodeParams(ros_node_, "joint_trajectory_controller/follow_joint_trajectory");
   factory.registerNodeType<bt_common_nodes::ExecuteMotionPlan>("ExecuteMotionPlan", follow_joint_traj_params);
 
   tree = factory.createTreeFromFile(gui_bt_file, blackboard);
