@@ -47,17 +47,6 @@
     <xacro:arg name="ur_input_recipe_filename" default="$(find ur_robot_driver)/resources/rtde_input_recipe.txt"/>
     <xacro:arg name="use_mock_hardware" default="false" />
     <xacro:arg name="mock_sensor_commands" default="false" />
-
-    <!-- URDF Materials -->
-    <material name="smw_grey">
-      <color rgba="0.7 0.7 0.7 1"/>
-    </material>
-    <material name="smw_red">
-      <color rgba="1.0 0.0 0.0 1"/>
-    </material>
-    <material name="smw_yellow">
-      <color rgba="1.0 1.0 0.0 0.3"/>
-    </material>
     
     <!-- Global Origin -->
     <link name="world"/>
