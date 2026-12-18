@@ -35,16 +35,16 @@ The desired JointTrajectory must be loaded as a YAML file in the following forma
 ```yaml
 header:
   stamp:
-    sec: 1734202380
+    sec: 0
     nanosec: 0
   frame_id: base_link
 joint_names:
-  - joint_1
-  - joint_2
-  - joint_3
-  - joint_4
-  - joint_5
-  - joint_6
+  - shoulder_pan_joint
+  - shoulder_lift_joint
+  - elbow_joint
+  - wrist_1_joint
+  - wrist_2_joint
+  - wrist_3_joint
 points:
   - positions:
       - 0.0
@@ -67,7 +67,7 @@ points:
       - 0.0
       - 0.0
       - 0.0
-    effort: []
+    effort: [] # Will be ignored during execution
     time_from_start:
       sec: 0
       nanosec: 0
