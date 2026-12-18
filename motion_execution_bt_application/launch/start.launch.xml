@@ -4,6 +4,7 @@
   <arg name="robot_description_file" default="$(find-pkg-share ur10e_support)/urdf/workcell.xacro"/>
   <arg name="robot_ip" default="192.168.20.106"/> <!-- NOTE: These will need to be updated for the specific robot setup! -->
   <arg name="robot_description" default="$(command 'xacro $(var robot_description_file) robot_ip:=$(var robot_ip)')"/>
+  <arg name="sim_robot" default="False"/>
 
   <!-- Trajectory Preview -->
   <include file="$(find-pkg-share trajectory_preview)/launch/robot_model_preview_pipeline.launch.xml">
@@ -15,6 +16,7 @@
   <include file="$(find-pkg-share ur10e_support)/launch/start.launch.xml">
     <arg name="robot_description_file" value="$(var robot_description_file)"/>
     <arg name="robot_ip" value="$(var robot_ip)"/>
+    <arg name="sim_robot" value="$(var sim_robot)"/>
   </include>
 
 </launch>

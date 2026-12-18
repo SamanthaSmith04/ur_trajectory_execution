@@ -12,6 +12,7 @@ endif()
 
 # Extract package name and version
 find_package(rclcpp REQUIRED)
+find_package(rclpy REQUIRED)
 find_package(ros_industrial_cmake_boilerplate REQUIRED)
 find_package(ament_cmake REQUIRED)
 find_package(ur_description REQUIRED)
@@ -23,6 +24,9 @@ install(
             urdf
   DESTINATION share/${PROJECT_NAME}/)
 
+
+# Install Python executables
+install(PROGRAMS scripts/motion_exec_simulator.py DESTINATION lib/${PROJECT_NAME})
 
 ament_export_dependencies(behaviortree_ros2 geometry_msgs Eigen3)
 ament_package()

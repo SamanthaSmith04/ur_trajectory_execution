@@ -4,6 +4,8 @@
   <arg name="robot_description_file" default="$(find-pkg-share ur10e_support)/urdf/workcell.xacro"/>
   <arg name="ur_type" default="ur10e"/>
 
+  <arg name="sim_robot" default="False"/>
+
 
   <!-- UR URDF arguments -->
   <arg name="controllers_file" default="$(find-pkg-share ur10e_support)/config/controllers.yaml"/>
@@ -29,11 +31,19 @@
   </node>
 
   <!-- ROS2 control -->
-  <include file="$(find-pkg-share ur10e_support)/launch/ros2_control.launch.py">
-    <arg name="robot_description" value="$(var robot_description)"/>
-    <arg name="controllers_file" value="$(var controllers_file)"/>
-  </include>
-  
+  <group if="$(var sim_robot)">
+    <node pkg="ur10e_support" exec="motion_exec_simulator.py">
+        <param name="follow_joint_trajectory_action" value="joint_trajectory_controller/follow_joint_trajectory"/>
+    </node>
+  </group>
+
+  <group unless="$(var sim_robot)">
+    <include file="$(find-pkg-share ur10e_support)/launch/ros2_control.launch.py">
+        <arg name="robot_description" value="$(var robot_description)"/>
+        <arg name="controllers_file" value="$(var controllers_file)"/>
+    </include>
+  </group>
+    
 </launch>
 
 
