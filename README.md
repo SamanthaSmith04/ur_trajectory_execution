@@ -1,6 +1,6 @@
 # Universal Robotics Trajectory Execution
 
-Baseline setup to run trajectory execution from a [JointTrajectory Message](https://docs.ros.org/en/noetic/api/trajectory_msgs/html/msg/JointTrajectory.html) using the [Joint Trajectory Controller](https://control.ros.org/rolling/doc/ros2_controllers/joint_trajectory_controller/doc/userdoc.html). Also provides a basic behavior tree and RViz Panel for loading a JointTrajectory from a YAML file and calling motion execution.
+Baseline setup to run trajectory execution from a [JointTrajectory Message](https://docs.ros.org/en/noetic/api/trajectory_msgs/html/msg/JointTrajectory.html) using the [Joint Trajectory Controller](https://control.ros.org/rolling/doc/ros2_controllers/joint_trajectory_controller/doc/userdoc.html). Also provides a basic behavior tree and RViz Panel for loading a JointTrajectory from a YAML file and calling motion execution. This is set up to be easily modifiable for any UR robot, and the behavior tree can be changed to fit different use cases.
 
 ## Workspace Setup
 ```bash
@@ -30,7 +30,7 @@ The PC must be on the same network as the UR controller and the `robot_ip` launc
 ros2 launch motion_execution_bt_application start.launch.xml
 ```
 
-The desired JointTrajectory must be loaded in as a YAML file in the following format:
+The desired JointTrajectory must be loaded as a YAML file in the following format:
 
 ```yaml
 header:
