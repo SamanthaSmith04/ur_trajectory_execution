@@ -30,6 +30,11 @@ The PC must be on the same network as the UR controller and the `robot_ip` launc
 ros2 launch motion_execution_bt_application start.launch.xml
 ```
 
+To run the preview robot in simulation to check trajectory plans:
+```bash
+ros2 launch motion_execution_bt_application start.launch.xml sim_robot:=True
+```
+
 The desired JointTrajectory must be loaded as a YAML file in the following format:
 
 ```yaml
