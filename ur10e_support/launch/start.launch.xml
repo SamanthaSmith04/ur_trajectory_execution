@@ -35,6 +35,7 @@
     <node pkg="ur10e_support" exec="motion_exec_simulator.py">
         <param name="follow_joint_trajectory_action" value="joint_trajectory_controller/follow_joint_trajectory"/>
     </node>
+    <node pkg="joint_state_publisher_gui" exec="joint_state_publisher_gui"/>
   </group>
 
   <group unless="$(var sim_robot)">
