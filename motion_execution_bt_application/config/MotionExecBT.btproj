@@ -13,6 +13,10 @@
             <input_port name="joint_trajectory"/>
             <output_port name="num_trajectories"/>
         </Action>
+        <Action ID="AppendStartState" editable="true">
+            <inout_port name="motion_plan"/>
+            <input_port name="max_velocity"/>
+        </Action>
         <Action ID="CheckAtDestination" editable="true">
             <inout_port name="joint_trajectory"/>
         </Action>
