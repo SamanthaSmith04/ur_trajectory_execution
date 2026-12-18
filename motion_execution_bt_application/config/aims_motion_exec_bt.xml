@@ -27,6 +27,9 @@
         <PubTrajectoryPreview joint_trajectory="{plan}"/>
         <Fallback>
           <Sequence>
+            <AddMsgToTextEdit output_text_box="messages_text_edit"
+                              message="Waiting for motion execution approval.."
+                              message_type="info"/>
             <WaitForGuiInputOnTick button="motion_exec_push_button"/>
             <AddMsgToTextEdit output_text_box="messages_text_edit"
                               message="Beginning trajectory execution..."
